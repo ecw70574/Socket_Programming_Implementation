@@ -15,6 +15,8 @@ while condition == True:
     if int(num) < 1 or int(num) > 100:
         #serverSocket.close()
         condition = False
+        outOfBounds_mssg = "Client Number is out of bounds. Server is closing..."
+        serverSocket.sendto(outOfBounds_mssg.encode(), clientAddress)
     else:
         print(name)
         print(serverName)
